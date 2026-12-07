@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { getExercise } from "@/lib/exercises";
 import type { Rating, Workout, WorkoutItem } from "@/lib/types";
 import { useVyro } from "./providers";
-import { Button, Splash, Wordmark } from "./ui";
+import { BackArrow, Button, Splash, TopBar } from "./ui";
 
 export function Player({ id }: { id: string }) {
   const { ready, user, profile, workouts } = useVyro();
@@ -224,23 +224,19 @@ function Session({ workout, reminderDefault, asked }: { workout: Workout; remind
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="mx-auto flex w-full max-w-[520px] items-center justify-between px-5 pt-6">
+      <header className="mx-auto w-full max-w-[520px] px-5 pt-6">
         {phase === "work" || phase === "rest" ? (
-          <button type="button" className="h-11 px-1 text-sm text-muted" onClick={endSession}>
-            End
-          </button>
-        ) : (
-          <Wordmark />
-        )}
-        {phase === "work" || phase === "rest" ? (
-          <div className="flex items-center gap-3">
-            <span className="text-sm text-muted">
-              {Math.min(index + 1, workout.items.length)} of {workout.items.length}
-            </span>
-            <ProgressRing progress={progress} />
+          <div className="flex items-center justify-between">
+            <BackArrow label="End workout" onClick={endSession} />
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-muted">
+                {Math.min(index + 1, workout.items.length)} of {workout.items.length}
+              </span>
+              <ProgressRing progress={progress} />
+            </div>
           </div>
         ) : (
-          <span />
+          <TopBar back={<BackArrow label="Back to today" onClick={() => router.push("/today")} />} />
         )}
       </header>
 

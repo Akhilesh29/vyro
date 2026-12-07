@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SessionRedirect } from "@/components/session-redirect";
-import { Button, Field, Splash, Wordmark } from "@/components/ui";
+import { BackArrow, Button, Field, Splash, TopBar } from "@/components/ui";
 import { useVyro } from "@/components/providers";
 
 export default function SignupPage() {
@@ -44,9 +44,7 @@ export default function SignupPage() {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-6 py-8">
       <SessionRedirect />
-      <Link href="/">
-        <Wordmark />
-      </Link>
+      <TopBar back={<BackArrow href="/" />} />
       <main className="flex flex-1 flex-col justify-center py-10">
         <h1 className="text-[40px] font-medium leading-none">Create your account</h1>
         <p className="mt-3 text-muted">Then a few questions, and your first workout.</p>

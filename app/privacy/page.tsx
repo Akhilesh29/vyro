@@ -1,14 +1,12 @@
 import Link from "next/link";
-import { Wordmark } from "@/components/ui";
+import { BackArrow, TopBar } from "@/components/ui";
 
 export const metadata = { title: "Privacy" };
 
 export default function PrivacyPage() {
   return (
     <article className="mx-auto min-h-dvh w-full max-w-[640px] px-6 py-8">
-      <Link href="/">
-        <Wordmark />
-      </Link>
+      <TopBar back={<BackArrow href="/" />} />
       <h1 className="mt-12 text-[40px] font-medium leading-none">Privacy</h1>
       <div className="mt-8 space-y-6 text-base leading-relaxed">
         <p>This version of Vyro keeps your account, workouts, and health answers in this browser, on this device. They are not sent to a Vyro server.</p>

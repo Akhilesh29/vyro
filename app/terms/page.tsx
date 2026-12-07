@@ -1,14 +1,12 @@
 import Link from "next/link";
-import { Wordmark } from "@/components/ui";
+import { BackArrow, TopBar } from "@/components/ui";
 
 export const metadata = { title: "Terms" };
 
 export default function TermsPage() {
   return (
     <article className="mx-auto min-h-dvh w-full max-w-[640px] px-6 py-8">
-      <Link href="/">
-        <Wordmark />
-      </Link>
+      <TopBar back={<BackArrow href="/" />} />
       <h1 className="mt-12 text-[40px] font-medium leading-none">Terms</h1>
       <div className="mt-8 space-y-6 text-base leading-relaxed">
         <p>Vyro gives you one workout for today. It is a fitness tool, not a doctor, a diagnosis, or a treatment.</p>

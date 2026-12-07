@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
 
 export function Wordmark({ className = "" }: { className?: string }) {
@@ -87,4 +88,45 @@ export function Chip({
 
 export function Quiet({ children }: { children: ReactNode }) {
   return <p className="text-sm leading-relaxed text-muted">{children}</p>;
+}
+
+export function BackArrow({
+  href,
+  label = "Back",
+  onClick,
+}: {
+  href?: string;
+  label?: string;
+  onClick?: () => void;
+}) {
+  const className = "press inline-flex h-11 w-11 items-center justify-center text-ink";
+  const icon = (
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <path d="M13.75 4.75 7.25 11l6.5 6.25" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+  if (href) {
+    return (
+      <Link href={href} aria-label={label} className={className}>
+        {icon}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" aria-label={label} onClick={onClick} className={className}>
+      {icon}
+    </button>
+  );
+}
+
+export function TopBar({ back }: { back: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[2.75rem_1fr_2.75rem] items-center">
+      {back}
+      <div className="flex justify-center">
+        <Wordmark />
+      </div>
+      <span />
+    </div>
+  );
 }

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useVyro } from "@/components/providers";
 import { SessionRedirect } from "@/components/session-redirect";
-import { Button, Field, Splash, Wordmark } from "@/components/ui";
+import { BackArrow, Button, Field, Splash, TopBar } from "@/components/ui";
 
 export default function LoginPage() {
   const { ready, user, profile, login } = useVyro();
@@ -37,9 +37,7 @@ export default function LoginPage() {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-6 py-8">
       <SessionRedirect />
-      <Link href="/">
-        <Wordmark />
-      </Link>
+      <TopBar back={<BackArrow href="/" />} />
       <main className="flex flex-1 flex-col justify-center py-10">
         <h1 className="text-[40px] font-medium leading-none">Welcome back</h1>
         <p className="mt-3 text-muted">Your progress is still here.</p>

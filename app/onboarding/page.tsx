@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { leave } from "@/lib/browser-db";
 import { useVyro } from "@/components/providers";
-import { Button, Choice, Splash, Wordmark } from "@/components/ui";
+import { BackArrow, Button, Choice, Splash, TopBar } from "@/components/ui";
 import { equipmentOptions, goals, injuries, levels, times } from "@/lib/labels";
 import type { Equipment, Goal, Injury, Level, Minutes, Profile } from "@/lib/types";
 
@@ -123,23 +123,21 @@ export default function OnboardingPage() {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[520px] flex-col px-5 pb-8 pt-6">
-      <div className="flex items-center justify-between">
-        <Wordmark />
-        <button
-          type="button"
-          className="h-11 text-sm text-muted"
-          onClick={() => {
-            if (step === 0) {
-              logout();
-              leave("/");
-              return;
-            }
-            setStep((value) => value - 1);
-          }}
-        >
-          {step === 0 ? "Log out" : "Back"}
-        </button>
-      </div>
+      <TopBar
+        back={
+          <BackArrow
+            label={step === 0 ? "Log out" : "Back"}
+            onClick={() => {
+              if (step === 0) {
+                logout();
+                leave("/");
+                return;
+              }
+              setStep((value) => value - 1);
+            }}
+          />
+        }
+      />
       <div className="mt-6 flex gap-1.5" aria-hidden>
         {Array.from({ length: 5 }, (_, index) => (
           <div key={index} className={`h-0.5 flex-1 ${index <= step ? "bg-ink" : "bg-line"}`} />
