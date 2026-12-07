@@ -12,7 +12,8 @@ export function emptyDatabase(): Database {
     checkins: [],
     workouts: [],
     events: [],
-    theme: "light",
+    theme: "dark",
+    themeChosen: false,
     welcomeDates: {},
     notifiedDates: {},
   };
@@ -22,7 +23,8 @@ export function loadDatabase(raw: string | null): Database {
   if (!raw) return emptyDatabase();
   try {
     const parsed = JSON.parse(raw) as Database;
-    const next = { ...emptyDatabase(), ...parsed };
+    const saved = parsed.theme === "light" || parsed.theme === "dark" ? parsed.theme : "dark";
+    const next = { ...emptyDatabase(), ...parsed, theme: parsed.themeChosen ? saved : "dark" };
     if (next.sessionUserId && !next.users.some((user) => user.id === next.sessionUserId)) {
       next.sessionUserId = null;
     }
@@ -111,7 +113,7 @@ export function swapExercise(db: Database, workoutId: string, itemId: string) {
 }
 
 export function setTheme(db: Database, theme: Theme) {
-  return { ...db, theme };
+  return { ...db, theme, themeChosen: true };
 }
 
 export function setReminder(db: Database, userId: string, time: string | null, enabled: boolean) {

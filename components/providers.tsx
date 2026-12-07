@@ -115,7 +115,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   const value: VyroContextValue = {
     ready: db !== null,
-    theme: db?.theme ?? "light",
+    theme: db?.theme ?? "dark",
     user,
     profile,
     workouts,

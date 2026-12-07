@@ -118,6 +118,7 @@ export type Database = {
   workouts: Workout[];
   events: AnalyticsEvent[];
   theme: Theme;
+  themeChosen?: boolean;
   welcomeDates: Record<string, string>;
   notifiedDates: Record<string, string>;
 };
