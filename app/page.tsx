@@ -54,6 +54,14 @@ export default function HomePage() {
           <Link href="/terms">Terms</Link>
         </div>
         <p className="mt-4">designed and developed by akhilesh ❤️</p>
+        <a
+          className="mt-5 inline-flex rounded-full border border-ink px-4 py-2 text-ink"
+          href="https://buymeacoffee.com/akhilesh29"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Buy me a coffee
+        </a>
       </footer>
     </div>
   );
